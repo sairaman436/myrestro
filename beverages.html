@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beverages - MyResturant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="upper">
+        <header class="name" style="display: flex; align-items: center; gap: 20px;">
+            <a href="index.html#menu" aria-label="Back to Menu" style="color: azure; display: flex; align-items: center; transition: transform 0.2s;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </a>
+            <a href="index.html" style="text-decoration: none; color: inherit;">MyResturant</a>
+        </header>
+        <nav><ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#review">Review</a></li>
+        </ul></nav>
+    </div>
+
+    <header class="submenu-hero" style="background-image: url('https://res.cloudinary.com/ddzhcskgi/image/upload/v1769247668/intro-1696863302_jvrnii.jpg');">
+        <h1 class="submenu-title">Beverages</h1>
+    </header>
+
+    <section id="beverages-container"></section>
+
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+
+<script>
+    // 2. INITIALIZE SUPABASE AT THE VERY TOP
+    const supabaseUrl = 'https://szxwengqjsddzoxcsofy.supabase.co';
+    const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN6eHdlbmdxanNkZHpveGNzb2Z5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjkyNDk2NzksImV4cCI6MjA4NDgyNTY3OX0.UfrVRAU12c89R3Pob8BAWi5w278v4q42424WIyYG--I';
+    const _supabase = supabase.createClient(supabaseUrl, supabaseKey);
+
+    // 3. YOUR DESSERT DATA
+    const menuCategories = [
+        {
+                title: "Cocktails & Mocktails",
+                items: [
+                    { name: "Classic Mojito", price: "$12", desc: "White rum, sugar, lime juice, soda water, and mint.", img: "https://tse2.mm.bing.net/th?q=mojito+cocktail+food&w=400&h=300&c=7" },
+                    { name: "Virgin Piña Colada", price: "$9", desc: "Pineapple juice and coconut cream blend (Non-Alcoholic).", img: "https://tse2.mm.bing.net/th?q=pina+colada+drink&w=400&h=300&c=7" },
+                    { name: "Old Fashioned", price: "$14", desc: "Bourbon whiskey, bitters, and sugar.", img: "https://tse2.mm.bing.net/th?q=old+fashioned+cocktail&w=400&h=300&c=7" },
+                    { name: "Strawberry Daiquiri", price: "$13", desc: "Frozen blend of strawberries, rum, and lime.", img: "https://tse2.mm.bing.net/th?q=strawberry+daiquiri+drink&w=400&h=300&c=7" },
+                    { name: "Blue Lagoon", price: "$11", desc: "Vodka, blue curaçao, and lemonade.", img: "https://tse2.mm.bing.net/th?q=blue+lagoon+cocktail&w=400&h=300&c=7" }
+                ]
+            },
+            {
+                title: "Hot Drinks",
+                items: [
+                    { name: "Cappuccino", price: "$5", desc: "Double espresso with steamed milk foam.", img: "https://tse2.mm.bing.net/th?q=cappuccino+coffee&w=400&h=300&c=7" },
+                    { name: "Masala Chai", price: "$4", desc: "Spiced tea brewed with milk and ginger.", img: "https://tse2.mm.bing.net/th?q=masala+chai+tea&w=400&h=300&c=7" },
+                    { name: "Hot Chocolate", price: "$6", desc: "Rich cocoa topped with whipped cream.", img: "https://tse2.mm.bing.net/th?q=hot+chocolate+drink&w=400&h=300&c=7" },
+                    { name: "Herbal Tea", price: "$4", desc: "Choice of chamomile, peppermint, or green tea.", img: "https://tse2.mm.bing.net/th?q=herbal+tea+cup&w=400&h=300&c=7" }
+                ]
+            },
+            {
+                title: "Cold Refreshments",
+                items: [
+                    { name: "Iced Caramel Macchiato", price: "$6", desc: "Espresso, vanilla syrup, milk, and caramel drizzle.", img: "https://tse2.mm.bing.net/th?q=iced+caramel+macchiato&w=400&h=300&c=7" },
+                    { name: "Mango Lassi", price: "$7", desc: "Yogurt-based mango milkshake.", img: "https://tse2.mm.bing.net/th?q=mango+lassi+drink&w=400&h=300&c=7" },
+                    { name: "Fresh Lemonade", price: "$5", desc: "Squeezed lemons with mint and ice.", img: "https://tse2.mm.bing.net/th?q=fresh+lemonade+glass&w=400&h=300&c=7" },
+                    { name: "Oreo Milkshake", price: "$8", desc: "Vanilla ice cream blended with Oreo cookies.", img: "https://tse2.mm.bing.net/th?q=oreo+milkshake&w=400&h=300&c=7" }
+                ]
+            }
+        
+    ];
+
+    const container = document.getElementById('beverages-container');
+
+    // 4. RENDER LOOP (Creates the visual dishes)
+    menuCategories.forEach(category => {
+        const titleWrapper = document.createElement('div');
+        titleWrapper.className = 'category-container';
+        titleWrapper.innerHTML = `<h2 class="menu-category-title">${category.title}</h2>`;
+        container.appendChild(titleWrapper);
+
+        const grid = document.createElement('div');
+        grid.className = 'dish-grid'; 
+        
+        category.items.forEach(dish => {
+            const card = document.createElement('div');
+            card.className = 'dish-card';
+            
+            // Critical fix: Escape single quotes in descriptions
+            const safeDesc = dish.desc.replace(/'/g, "\\'"); 
+
+            card.innerHTML = `
+                <div class="dish-img-frame">
+                    <img src="${dish.img}" class="dish-img" alt="${dish.name}" loading="lazy">
+                </div>
+                <div class="dish-info">
+                    <div class="dish-header">
+                        <h3 class="dish-name">${dish.name}</h3>
+                        <span class="dish-price">${dish.price}</span>
+                    </div>
+                    <p class="dish-desc">${dish.desc}</p>
+                    <button class="order-btn" onclick="addToOrder('${dish.name}', '${dish.price}', '${dish.img}', '${safeDesc}')">
+                        Add to Order
+                    </button>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+        container.appendChild(grid);
+    });
+
+    // 5. THE ORDER FUNCTION (Checks login status immediately)
+    async function addToOrder(name, price, img, desc) {
+        const { data: { user } } = await _supabase.auth.getUser();
+
+        // If not logged in, immediately redirect
+        if (!user) {
+            alert("Please sign in to place an order!");
+            window.location.href = "login.html"; 
+            return;
+        }
+
+        // If logged in, save the dish to your database
+        const { error } = await _supabase.from('orders').insert([
+            { 
+                user_id: user.id, 
+                dish_name: name, 
+                price: price, 
+                image_url: img, 
+                description: desc 
+            }
+        ]);
+
+        if (error) {
+            alert("Error: " + error.message);
+        } else {
+            alert(name + " added to your orders!");
+        }
+    }
+</script>
+
+</body>
+</html>
+
+
+
+

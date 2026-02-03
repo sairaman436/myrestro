@@ -1,0 +1,329 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>MyRestro</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    </head>
+    <body>
+    <div class="loader" id="loader">
+    <div class="pan-container">
+        <div class="pan"></div>
+        <div class="handle"></div>
+        <div class="pancake"></div>
+        <div class="stove">
+            <div class="fire"></div>
+            <div class="fire-glow"></div>
+        </div>
+    </div>
+    <h2 class="loader-text">loading...</h2>
+</div>
+    <section class="hero">
+        <div class="upper" id="home">
+            <header class="name">
+                <a>MyRestro</a>
+            </header>
+            <nav>
+                <ul>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="myorders.html">MyOrders</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="login.html" class="profile-link">Login</a></li> 
+                </ul>
+            </nav>
+        </div>
+        <div class="intro">
+            <p>Welcome to our Resturant !!</p>
+            <a href="#about" class="know-btn">Know More</a>
+        </div>
+    </section>
+
+
+    <section class="menu" id="menu">
+        <h2>Chef’s Collection</h2>
+        <div class="grid">
+        <div class="item">
+            <p>
+                <span class="item-title">
+                    <a href="appetizers.html">Appetizers</a>
+                </span><br>
+                <span class="item-description">appetizers are light dishes served at the beginning of a meal. They are designed to stimulate the appetite and set the tone for the dining experience. Common examples include soups, salads, finger foods, and small fried or grilled items.</span>
+                
+            </p>
+            <div class="img-wrapper">
+                <img src='https://res.cloudinary.com/ddzhcskgi/image/upload/v1767521106/photo-1755434315388-16387508c1fb_birss6.jpg' alt='Appetizers'>
+            </div>
+        </div>
+        <div class="item">
+            <p>
+                <span class="item-title">
+                    <a href="main-course.html">Main Course</a>
+                </span><br>
+                <span class="item-description">The main course is the central and most substantial part of a meal. It features well-balanced dishes that highlight the restaurant's core culinary expertise. Portions are more filling and often include a combination of proteins, grains, and vegetables.</span>
+                
+            </p>
+            <div class="img-wrapper">
+                <img src='https://res.cloudinary.com/ddzhcskgi/image/upload/v1767433264/photo-1670058124043-4f55e08d0f8f_ifpq2l.jpg' alt='Main-course'>
+            </div>
+        </div>
+        <div class="item">
+            <p>
+                <span class="item-title">
+                    <a href="desserts.html">Desserts</a>
+                </span><br>
+                <span class="item-description">Desserts are the final course of a meal, crafted to provide a sweet and satisfying conclusion. They often feature rich, creamy, or baked preparations with balanced sweetness. A well-designed dessert leaves a lasting impression on the guest.</span>
+                
+            </p>
+            <div class="img-wrapper">
+                <img src='https://res.cloudinary.com/ddzhcskgi/image/upload/v1767521678/photo-1586040140378-b5634cb4c8fc_om46js.jpg' alt='desserts'>
+         </div>
+        </div>
+        <div class="item">
+            <p>
+                <span class="item-title">
+                    <a href="beverages.html">Beverages</a>
+                </span><br>
+                <span class="item-description">Beverages complement the meal by enhancing flavors and refreshing the palate. They include hot, cold, alcoholic, and non-alcoholic options suited to different preferences. Beverages balance richness and elevate the overall dining experience.</span>
+                
+            </p>
+            <div class="img-wrapper">
+                <img src='https://res.cloudinary.com/ddzhcskgi/image/upload/v1767524169/photo-1767065703415-ff8eef35e168_xyrqjd.jpg' alt='beverages'>
+            </div>
+        </div>
+        </div>
+    </section>
+
+     <section class="services" id="services">
+    <h2>Our Services</h2>
+    <div class="services-container">
+        
+        <div class="service-card">
+            <div class="service-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/><rect x="6" y="8" width="12" height="8" rx="1"/></svg>
+            </div>
+            <h3>Book A Table</h3>
+            <p>Reserve the perfect spot for your evening. Whether it's a romantic dinner or a family gathering, we ensure a memorable experience.</p>
+            <a href="#contact" class="service-btn">Reserve Now</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </div>
+            <h3>Take Away</h3>
+            <p>Enjoy our gourmet dishes from the comfort of your home. Freshly prepared, securely packed, and ready for pickup.</p>
+            <a href="#menu" class="service-btn">Order Online</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18.14 18.5a7 7 0 1 0-12.28 0"/><path d="M22 10c0 5-2 9-5 11H7c-3-2-5-6-5-11 0-5.5 5-8 10-8s10 2.5 10 8z"/><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+            </div>
+            <h3>Catering</h3>
+            <p>Planning a special event? Let us handle the food. We offer bespoke catering menus for weddings, parties, and corporate events.</p>
+            <a href="#contact" class="service-btn">Inquire Now</a>
+        </div>
+
+    </div>
+</section>
+
+   <section class="about" id="about">
+    <h2>About</h2>
+    <div class="para">
+        <br>
+        <br>
+        <p>We are a thoughtfully crafted hospitality destination dedicated to delivering exceptional experiences through quality, comfort, and refined service. Our space is designed to balance elegance with warmth, creating an environment where guests can relax, connect, and enjoy moments that matter.</p>
+        <p>At the heart of our offering is a commitment to excellence—whether through carefully prepared cuisine, attentive service, or a welcoming atmosphere. Every element, from ingredient selection to presentation and ambiance, is curated to meet high standards of taste and professionalism.</p>
+        <p>We believe that true hospitality goes beyond serving food or providing a stay; it is about creating memorable experiences. Our team is driven by passion, consistency, and a deep respect for our guests, ensuring that every visit feels seamless and satisfying.</p>
+        <p>Whether you are joining us for a meal, a celebration, or a quiet moment of comfort, we strive to offer a space that reflects quality, trust, and timeless appeal.</p><br>
+        <img class='photo'src="https://res.cloudinary.com/ddzhcskgi/image/upload/v1767606803/photo-1729394405518-eaf2a0203aa7_yfitd0.jpg">
+    </div>
+    </section>
+
+    <section class="review" id="review">
+        <h2>Overview</h2>
+        <div class="form">
+    <label for="reviewName">Name</label> <br>
+    <input type="text" id="reviewName" placeholder="Your Name" required> <br> <br>
+
+    <label for="reviewEmail">Email</label> <br>
+    <input type="email" id="reviewEmail" placeholder="Your Email" required> <br> <br>
+
+    <label for="reviewMessage">Message</label> <br>
+    <textarea id="reviewMessage" placeholder="Write your review here..." required></textarea> <br> <br>
+
+    <button id="submitReviewBtn">Submit Review</button>
+</div>
+    </section>
+   <section class="contact" id="contact">
+        <h2>Visit Us</h2>
+        <div class="contact-box">
+            <div class="contact-info">
+                <h3>Location</h3>
+                <p>123 Culinary Avenue,<br>Flavor District, FD 45678</p>
+                <br>
+                <h3>Hours</h3>
+                <p>Mon - Fri: 11:00 AM - 10:00 PM</p>
+                <p>Sat - Sun: 10:00 AM - 11:00 PM</p>
+                <br>
+                <h3>Get in Touch</h3>
+                <p>booking@myresturant.com</p>
+                <p>+1 (555) 123-4567</p>
+            </div>
+            <div class="map-wrapper">
+                <iframe 
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1818.2681278717923!2d80.52435431116746!3d16.34393925839403!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a35f575d5ecbf03%3A0xd0beb382b7c141d5!2sVVIT%20UNIVERSITY%20CANTEEN!5e0!3m2!1sen!2sin!4v1769162114777!5m2!1sen!2sin"
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 01-
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+    <script src="script.js"></script>
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+
+<script>
+    window.addEventListener("load", () => {
+        // --- 1. IMMEDIATE SETUP (Load these first) ---
+        const loader = document.getElementById("loader");
+        const loadingTime = 3000; // 3 Seconds
+
+        // --- 2. FAILSAFE: FORCE LOADER TO HIDE ---
+        // This runs no matter what, ensuring your site is never stuck.
+        setTimeout(() => {
+            if (loader) loader.classList.add("loader-hidden");
+        }, loadingTime);
+
+        // --- 3. SUPABASE SETUP (Wrapped in try-catch to prevent crashes) ---
+        let supabase = null;
+        try {
+            const supabaseUrl = 'https://szxwengqjsddzoxcsofy.supabase.co';
+            const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN6eHdlbmdxanNkZHpveGNzb2Z5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjkyNDk2NzksImV4cCI6MjA4NDgyNTY3OX0.UfrVRAU12c89R3Pob8BAWi5w278v4q42424WIyYG--I';
+            
+            // Check if the library loaded correctly
+            if (window.supabase && window.supabase.createClient) {
+                supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+            } else {
+                console.error("Supabase library not loaded. Check internet connection.");
+            }
+        } catch (err) {
+            console.error("Supabase Setup Error:", err);
+        }
+
+        // --- VARIABLES ---
+        const scrollBtn = document.getElementById("scrollToTopBtn");
+        const submitBtn = document.getElementById('submitReviewBtn');
+
+        // --- HELPER FUNCTIONS ---
+        function showLoader() { if(loader) loader.classList.remove("loader-hidden"); }
+        function hideLoader() { if(loader) loader.classList.add("loader-hidden"); }
+
+        // --- 4. SCROLL TO TOP BUTTON ---
+        if (scrollBtn) {
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 300) {
+                    scrollBtn.classList.add("show");
+                } else {
+                    scrollBtn.classList.remove("show");
+                }
+            });
+
+            scrollBtn.addEventListener("click", (e) => {
+                e.stopPropagation(); 
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+        }
+
+        // --- 5. SUBMIT REVIEW (SUPABASE) ---
+        if (submitBtn) {
+            submitBtn.addEventListener('click', async (e) => {
+                e.preventDefault();
+                e.stopPropagation(); 
+
+                const nameInput = document.getElementById('reviewName');
+                const emailInput = document.getElementById('reviewEmail');
+                const messageInput = document.getElementById('reviewMessage');
+
+                if (!nameInput || !emailInput || !messageInput) {
+                    alert("Error: HTML Inputs missing.");
+                    return;
+                }
+
+                const name = nameInput.value;
+                const email = emailInput.value;
+                const message = messageInput.value;
+
+                if (!name || !email || !message) {
+                    alert("Please fill in Name, Email, and Message.");
+                    return;
+                }
+
+                if (!supabase) {
+                    alert("Database not connected. Please refresh and try again.");
+                    return;
+                }
+
+                showLoader();
+
+                const { data, error } = await supabase
+                    .from('reviews')
+                    .insert([{ name: name, email: email, message: message }]);
+
+                hideLoader();
+
+                if (error) {
+                    console.error('Supabase Error:', error);
+                    alert("Error sending review: " + error.message);
+                } else {
+                    alert("Thank you! Your review has been saved.");
+                    nameInput.value = "";
+                    emailInput.value = "";
+                    messageInput.value = "";
+                }
+            });
+        }
+
+        // --- 6. GENERAL LINKS ---
+        const links = document.querySelectorAll("a");
+        links.forEach(link => {
+            link.addEventListener("click", (event) => {
+                if (link.getAttribute("href").startsWith("#")) return; 
+                event.preventDefault(); 
+                const targetUrl = link.href;
+                showLoader(); 
+                setTimeout(() => { window.location.href = targetUrl; }, loadingTime);
+            });
+        });
+
+        // --- 7. GENERAL BUTTONS ---
+        const buttons = document.querySelectorAll("button");
+        buttons.forEach(button => {
+            button.addEventListener("click", (event) => {
+                if (button.id === "scrollToTopBtn" || button.id === "submitReviewBtn") return;
+
+                showLoader();
+                setTimeout(hideLoader, loadingTime);
+            });
+        });
+    });
+
+    const updateNav = async () => {
+    const { data: { user } } = await _supabase.auth.getUser();
+    const authLink = document.querySelector('.profile-link'); // Your SVG link
+    
+    if (user) {
+        // Change link to go to a profile page or show logout
+        authLink.setAttribute('href', 'profile.html');
+    } else {
+        authLink.setAttribute('href', 'signin.html');
+    }
+};
+updateNav();
+</script>
+    </body>
+</html>

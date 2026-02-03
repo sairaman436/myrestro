@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appetizers - MyRestro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    
+  <div class="upper">
+    <header class="name" style="display: flex; align-items: center; gap: 20px;">
+        <a href="index.html#menu" aria-label="Back to Menu" style="color: azure; display: flex; align-items: center; transition: transform 0.2s;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="3 -3 30 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+        </a>
+        
+        <a style="text-decoration: none; color: inherit;margin-left: -22px;">Appetizers</a>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#review">Review</a></li>
+        </ul>
+    </nav>
+</div>
+    <header class="submenu-hero" style="background-image: url('https://res.cloudinary.com/ddzhcskgi/image/upload/v1769247924/Baked-Brie-with-Jezebel-Peaches_Audit7102_Beauty_1_3x2-53b5bf9e44c541298c1307a6217c7fd6_ppbfv7.jpg');">
+        <h1 class="submenu-title">Appetizers</h1>
+    </header>
+
+    <section  id="appetizer-container">
+        
+        </section>
+
+    <script src="script.js"></script>
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+
+<script>
+    // 2. Initialize Supabase at the very top
+    const supabaseUrl = 'https://szxwengqjsddzoxcsofy.supabase.co';
+    const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN6eHdlbmdxanNkZHpveGNzb2Z5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjkyNDk2NzksImV4cCI6MjA4NDgyNTY3OX0.UfrVRAU12c89R3Pob8BAWi5w278v4q42424WIyYG--I';
+    const _supabase = supabase.createClient(supabaseUrl, supabaseKey);
+
+    // 3. Your Appetizer Data
+    const menuCategories = [
+        {
+            title: "Classics & Veg",
+            items: [
+                { name: "Crispy Spring Rolls", price: "$12", desc: "Golden fried vegetable rolls with sweet chili sauce.", img: "https://tse2.mm.bing.net/th?q=crispy+spring+rolls+food&w=400&h=300&c=7" },
+                { name: "Tomato Bruschetta", price: "$14", desc: "Grilled sourdough topped with fresh tomatoes and basil.", img: "https://tse2.mm.bing.net/th?q=tomato+bruschetta+food&w=400&h=300&c=7" },
+                { name: "Mozzarella Sticks", price: "$11", desc: "Breaded cheese sticks served with marinara sauce.", img: "https://tse2.mm.bing.net/th?q=mozzarella+sticks+food&w=400&h=300&c=7" },
+                { name: "Buffalo Wings", price: "$16", desc: "Spicy chicken wings served with blue cheese dip.", img: "https://tse2.mm.bing.net/th?q=buffalo+wings+food&w=400&h=300&c=7" },
+                { name: "Crispy Calamari", price: "$18", desc: "Fried squid rings with lemon aioli.", img: "https://tse2.mm.bing.net/th?q=crispy+calamari+food&w=400&h=300&c=7" }
+            ]
+        },
+        {
+            title: "Seafood & Chicken",
+            items: [
+                { name: "Shrimp Cocktail", price: "$19", desc: "Chilled jumbo shrimp with cocktail sauce.", img: "https://tse2.mm.bing.net/th?q=shrimp+cocktail+food&w=400&h=300&c=7" },
+                { name: "Chicken Satay", price: "$14", desc: "Grilled chicken skewers with peanut sauce.", img: "https://tse2.mm.bing.net/th?q=chicken+satay+food&w=400&h=300&c=7" },
+                { name: "Caprese Salad", price: "$13", desc: "Fresh mozzarella, tomato, and balsamic glaze.", img: "https://tse2.mm.bing.net/th?q=caprese+salad+food&w=400&h=300&c=7" }
+            ]
+        },
+        {
+            title: "Bites & International",
+            items: [
+                { 
+                    name: "Pigs in a Blanket", 
+                    price: "$10", 
+                    desc: "Mini sausages wrapped in puff pastry.", 
+                    img: "https://tse2.mm.bing.net/th?q=pigs+in+a+blanket+food&w=400&h=300&c=7" 
+                },
+                { 
+                    name: "Fish Tacos", 
+                    price: "$15", 
+                    desc: "Mini soft tacos with battered fish and slaw.", 
+                    img: "https://tse2.mm.bing.net/th?q=fish+tacos+food&w=400&h=300&c=7" 
+                },
+                { 
+                    name: "Steamed Edamame", 
+                    price: "$8", 
+                    desc: "Soybeans sprinkled with sea salt.", 
+                    img: "https://tse2.mm.bing.net/th?q=edamame+food&w=400&h=300&c=7" 
+                },
+                { 
+                    name: "Pork Gyoza", 
+                    price: "$12", 
+                    desc: "Pan-fried dumplings with soy dipping sauce.", 
+                    img: "https://tse2.mm.bing.net/th?q=pork+gyoza+food&w=400&h=300&c=7" 
+                },
+                { 
+                    name: "Veggie Samosas", 
+                    price: "$10", 
+                    desc: "Crispy pastry filled with spiced potatoes.", 
+                    img: "https://tse2.mm.bing.net/th?q=vegetable+samosas+food&w=400&h=300&c=7" 
+                },
+            ]
+        },
+        {
+            title: "Premium",
+            items: [
+                { 
+                    name: "Cheese Board", 
+                    price: "$24", 
+                    desc: "Selection of fine cheeses, nuts, and fruit.", 
+                    img: "https://tse2.mm.bing.net/th?q=cheese+board+food&w=400&h=300&c=7" 
+                },
+                { 
+                    name: "Seabass Ceviche", 
+                    price: "$18", 
+                    desc: "Raw fish cured in citrus juices with chili.", 
+                    img: "https://tse2.mm.bing.net/th?q=seabass+ceviche+food&w=400&h=300&c=7" 
+                },
+                { 
+                    name: "Fried Plantains", 
+                    price: "$9", 
+                    desc: "Crispy fried green plantains with garlic dip.", 
+                    img: "https://tse2.mm.bing.net/th?q=fried+plantains+tostones&w=400&h=300&c=7" 
+                },
+                { 
+                    name: "Grilled Octopus", 
+                    price: "$22", 
+                    desc: "Char-grilled octopus leg with lemon and herbs.", 
+                    img: "https://tse2.mm.bing.net/th?q=grilled+octopus+food&w=400&h=300&c=7" 
+                },
+                { 
+                    name: "Tuna Tartare", 
+                    price: "$21", 
+                    desc: "Fresh raw tuna with avocado and soy dressing.", 
+                    img: "https://tse2.mm.bing.net/th?q=tuna+tartare+food&w=400&h=300&c=7" 
+                },
+            ]
+        },
+        {
+            title: "Comfort & Sides",
+            items: [
+                { 
+                    name: "Sweet Potato Fries", 
+                    price: "$10", 
+                    desc: "Crispy sweet potato fries with chipotle mayo.", 
+                    img: "https://tse2.mm.bing.net/th?q=sweet+potato+fries+food&w=400&h=300&c=7" 
+                },
+                { 
+                    name: "Loaded Totchos", 
+                    price: "$13", 
+                    desc: "Tater tots topped like nachos.", 
+                    img: "https://tse2.mm.bing.net/th?q=loaded+totchos+food&w=400&h=300&c=7" 
+                },
+                { 
+                    name: "Soft Pretzels", 
+                    price: "$10", 
+                    desc: "Warm pretzels served with beer cheese dip.", 
+                    img: "https://tse2.mm.bing.net/th?q=soft+pretzels+beer+cheese&w=400&h=300&c=7" 
+                },
+                { 
+                    name: "Corn Fritters", 
+                    price: "$11", 
+                    desc: "Sweet corn batter fried until golden.", 
+                    img: "https://tse2.mm.bing.net/th?q=corn+fritters+food&w=400&h=300&c=7" 
+                },
+                { 
+                    name: "Bacon Wrapped Dates", 
+                    price: "$15", 
+                    desc: "Sweet dates wrapped in crispy bacon.", 
+                    img: "https://tse2.mm.bing.net/th?q=bacon+wrapped+dates+food&w=400&h=300&c=7" 
+                },
+                { 
+                    name: "Popcorn Shrimp", 
+                    price: "$16", 
+                    desc: "Bite-sized breaded shrimp with spicy mayo.", 
+                    img: "https://tse2.mm.bing.net/th?q=popcorn+shrimp+food&w=400&h=300&c=7" 
+                }
+            ]
+        }
+    ];
+
+    const container = document.getElementById('appetizer-container');
+
+    // 4. Rendering Loop
+    menuCategories.forEach(category => {
+        const titleWrapper = document.createElement('div');
+        titleWrapper.className = 'category-container';
+        titleWrapper.innerHTML = `<h2 class="menu-category-title">${category.title}</h2>`;
+        container.appendChild(titleWrapper);
+
+        const grid = document.createElement('div');
+        grid.className = 'dish-grid'; 
+        
+        category.items.forEach(dish => {
+            const card = document.createElement('div');
+            card.className = 'dish-card';
+
+            // Escape single quotes in descriptions to prevent JS errors
+            const safeDesc = dish.desc.replace(/'/g, "\\'"); 
+
+            card.innerHTML = `
+                <div class="dish-img-frame">
+                    <img src="${dish.img}" class="dish-img" alt="${dish.name}" loading="lazy">
+                </div>
+                <div class="dish-info">
+                    <div class="dish-header">
+                        <h3 class="dish-name">${dish.name}</h3>
+                        <span class="dish-price">${dish.price}</span>
+                    </div>
+                    <p class="dish-desc">${dish.desc}</p>
+                    <button class="order-btn" onclick="addToOrder('${dish.name}', '${dish.price}', '${dish.img}', '${safeDesc}')">
+                        Add to Order
+                    </button>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+        container.appendChild(grid);
+    });
+
+    // 5. Secure Order Function
+    async function addToOrder(name, price, img, desc) {
+        const { data: { user } } = await _supabase.auth.getUser();
+
+        // Check if user is logged in; if not, redirect to login page immediately
+        if (!user) {
+            alert("Please sign in to place an order!");
+            window.location.href = "login.html"; 
+            return;
+        }
+
+        // Save order to Supabase table
+        const { error } = await _supabase.from('orders').insert([
+            { 
+                user_id: user.id, 
+                dish_name: name, 
+                price: price, 
+                image_url: img, 
+                description: desc 
+            }
+        ]);
+
+        if (error) alert("Error: " + error.message);
+        else alert(name + " added to your cart!");
+    }
+</script>
+
+</body>
+</html>

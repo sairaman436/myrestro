@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Verified - MyRestro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <main class="auth-wrapper">
+        <div class="auth-card" style="text-align: center;">
+            <div class="success-icon" style="font-size: 80px; margin-bottom: 20px;">✅</div>
+            <h2>Email Verified!</h2>
+            <p class="auth-switch" style="color: azure; margin-bottom: 30px;">
+                Your account is now active. You can now sign in and start ordering your favorite dishes.
+            </p>
+            <a href="login.html" class="auth-btn" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">
+                Go to Login
+            </a>
+        </div>
+    </main>
+
+    <script>
+        // Entrance animation
+        window.addEventListener('load', () => {
+            gsap.from(".auth-card", {
+                duration: 1,
+                y: 30,
+                opacity: 0,
+                ease: "power3.out"
+            });
+        });
+    </script>
+</body>
+</html>

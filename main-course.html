@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Course - MyResturant</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    
+    <div class="upper">
+        <header class="name" style="display: flex; align-items: center; gap: 20px;">
+            <a href="index.html#menu" aria-label="Back to Menu" style="color: azure; display: flex; align-items: center; transition: transform 0.2s;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </a>
+            <a href="index.html" style="text-decoration: none; color: inherit;">MyResturant</a>
+        </header>
+        <nav>
+            <ul>
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#review">Review</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <header class="submenu-hero" style="background-image: url('https://res.cloudinary.com/ddzhcskgi/image/upload/v1769248037/indian-lunch-dinner-main-course-260nw-1205287624_y88dpv.jpg');">
+        <h1 class="submenu-title">Main Course</h1>
+    </header>
+
+    <section id="main-course-container"></section>
+
+    <script src="script.js"></script>
+
+
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+
+<script>
+    // 1. INITIALIZE SUPABASE ONCE AT THE TOP
+    const supabaseUrl = 'https://szxwengqjsddzoxcsofy.supabase.co';
+    const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...'; // Use your full key
+    const _supabase = supabase.createClient(supabaseUrl, supabaseKey);
+
+    // 2. YOUR DISH DATA
+    const menuCategories = [
+        {
+                title: "Chicken Specialties",
+                items: [
+                    { name: "Grilled Herb Chicken", price: "$22", desc: "Boneless breast marinated in fresh herbs and lemon.", img: "https://tse2.mm.bing.net/th?q=grilled+herb+chicken+food&w=400&h=300&c=7" },
+                    { name: "Chicken Parmesan", price: "$24", desc: "Breaded chicken topped with marinara and melted mozzarella.", img: "https://tse2.mm.bing.net/th?q=chicken+parmesan+food&w=400&h=300&c=7" },
+                    { name: "Roasted Duck Breast", price: "$28", desc: "Pan-seared duck with a berry reduction sauce.", img: "https://tse2.mm.bing.net/th?q=roasted+duck+breast+food&w=400&h=300&c=7" },
+                    { name: "Chicken Marsala", price: "$23", desc: "Sautéed chicken in a rich mushroom wine sauce.", img: "https://tse2.mm.bing.net/th?q=chicken+marsala+food&w=400&h=300&c=7" },
+                    { name: "Spicy Thai Curry", price: "$20", desc: "Green chicken curry with bamboo shoots and basil.", img: "https://tse2.mm.bing.net/th?q=thai+green+curry+chicken+food&w=400&h=300&c=7" },
+                    { name: "BBQ Chicken Pizza", price: "$18", desc: "Wood-fired pizza with red onions and cilantro.", img: "https://tse2.mm.bing.net/th?q=bbq+chicken+pizza+food&w=400&h=300&c=7" }
+                ]
+            },
+            {
+                title: "From the Sea",
+                items: [
+                    { name: "Pan-Seared Salmon", price: "$26", desc: "Atlantic salmon with asparagus and lemon butter.", img: "https://tse2.mm.bing.net/th?q=pan+seared+salmon+food&w=400&h=300&c=7" },
+                    { name: "Lobster Ravioli", price: "$30", desc: "Handmade pasta filled with lobster in vodka sauce.", img: "https://tse2.mm.bing.net/th?q=lobster+ravioli+food&w=400&h=300&c=7" },
+                    { name: "Grilled Swordfish", price: "$29", desc: "Meaty fish steak served with mango salsa.", img: "https://tse2.mm.bing.net/th?q=grilled+swordfish+food&w=400&h=300&c=7" },
+                    { name: "Fish and Chips", price: "$20", desc: "Beer-battered cod with tartar sauce and fries.", img: "https://tse2.mm.bing.net/th?q=fish+and+chips+food&w=400&h=300&c=7" },
+                    { name: "Scallop Risotto", price: "$28", desc: "Creamy risotto topped with seared jumbo scallops.", img: "https://tse2.mm.bing.net/th?q=seared+scallops+risotto+food&w=400&h=300&c=7" },
+                    { name: "Shrimp Scampi", price: "$24", desc: "Garlic butter shrimp served over linguine.", img: "https://tse2.mm.bing.net/th?q=shrimp+scampi+pasta+food&w=400&h=300&c=7" }
+                ]
+            },
+            {
+                title: "Vegetarian & Pasta",
+                items: [
+                    { name: "Truffle Mushroom Pasta", price: "$22", desc: "Fettuccine with wild mushrooms and truffle cream.", img: "https://tse2.mm.bing.net/th?q=truffle+mushroom+pasta+food&w=400&h=300&c=7" },
+                    { name: "Eggplant Parmigiana", price: "$19", desc: "Layered fried eggplant with cheese and tomato sauce.", img: "https://tse2.mm.bing.net/th?q=eggplant+parmigiana+food&w=400&h=300&c=7" },
+                    { name: "Butternut Squash Ravioli", price: "$21", desc: "Served with sage brown butter and walnuts.", img: "https://tse2.mm.bing.net/th?q=butternut+squash+ravioli+food&w=400&h=300&c=7" },
+                    { name: "Vegetable Stir Fry", price: "$18", desc: "Fresh seasonal veggies in a soy-ginger glaze.", img: "https://tse2.mm.bing.net/th?q=vegetable+stir+fry+food&w=400&h=300&c=7" },
+                    { name: "Spinach & Ricotta Lasagna", price: "$20", desc: "Classic layered pasta with white sauce.", img: "https://tse2.mm.bing.net/th?q=spinach+ricotta+lasagna+food&w=400&h=300&c=7" },
+                    { name: "Margherita Pizza", price: "$16", desc: "San Marzano tomatoes, fresh mozzarella, and basil.", img: "https://tse2.mm.bing.net/th?q=margherita+pizza+food&w=400&h=300&c=7" }
+                ]
+            }
+    ];
+
+    const container = document.getElementById('main-course-container');
+
+    // 3. RENDER FUNCTION (The part that was likely breaking)
+    menuCategories.forEach(category => {
+        const titleWrapper = document.createElement('div');
+        titleWrapper.className = 'category-container';
+        titleWrapper.innerHTML = `<h2 class="menu-category-title">${category.title}</h2>`;
+        container.appendChild(titleWrapper);
+
+        const grid = document.createElement('div');
+        grid.className = 'dish-grid'; 
+        
+        category.items.forEach(dish => {
+            const card = document.createElement('div');
+            card.className = 'dish-card';
+
+            // Escape single quotes to prevent breaking the onclick string
+            const safeDesc = dish.desc.replace(/'/g, "\\'"); 
+
+            card.innerHTML = `
+                <div class="dish-img-frame">
+                    <img src="${dish.img}" class="dish-img" alt="${dish.name}" loading="lazy">
+                </div>
+                <div class="dish-info">
+                    <div class="dish-header">
+                        <h3 class="dish-name">${dish.name}</h3>
+                        <span class="dish-price">${dish.price}</span>
+                    </div>
+                    <p class="dish-desc">${dish.desc}</p>
+                    <button class="order-btn" onclick="addToOrder('${dish.name}', '${dish.price}', '${dish.img}', '${safeDesc}')">
+                        Add to Order
+                    </button>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+        container.appendChild(grid);
+    });
+
+    // 4. ORDER FUNCTION (Matches your security requirement)
+    async function addToOrder(name, price, img, desc) {
+        const { data: { user } } = await _supabase.auth.getUser();
+
+        if (!user) {
+            alert("Please sign in to place an order!");
+            window.location.href = "login.html"; 
+            return;
+        }
+
+        const { error } = await _supabase.from('orders').insert([
+            { 
+                user_id: user.id, 
+                dish_name: name, 
+                price: price, 
+                image_url: img, 
+                description: desc 
+            }
+        ]);
+
+        if (error) alert("Error: " + error.message);
+        else alert(name + " added to your cart!");
+    }
+</script>
+
+
+
+</body>
+</html>

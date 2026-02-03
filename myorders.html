@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - MyResturant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="upper">
+        <header class="name" style="display: flex; align-items: center; gap: 20px;">
+            <a href="index.html" aria-label="Back to Home" style="color: azure; display: flex; align-items: center; transition: transform 0.2s;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </a>
+            <a href="index.html" style="text-decoration: none; color: inherit;">MyResturant</a>
+        </header>
+        <nav>
+            <ul>
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#menu">Menu</a></li>
+                <li><a href="index.html#contact">contact</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <header class="submenu-hero" style="background-image: url('https://tse2.mm.bing.net/th?q=restaurant+waiter+taking+order&w=1200&h=600&c=7'); height: 60vh;">
+        <h1 class="submenu-title">My Orders</h1>
+    </header>
+
+    <section class="orders-container">
+        
+        <div class="order-section">
+            <h2>Current Orders</h2>
+            <div id="active-orders-list">
+                <div class="empty-state">
+                    <h3>No active orders</h3>
+                    <p>Go to the menu to add some delicious dishes!</p>
+                    <a href="index.html#menu"><button class="note-btn">View Menu</button></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="order-section">
+            <h2>Past History</h2>
+            <div id="past-orders-list">
+                </div>
+        </div>
+
+    </section>
+    <script>
+
+// --- 1. INITIALIZE SUPABASE ---
+const supabaseUrl = 'https://szxwengqjsddzoxcsofy.supabase.co';
+const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...'; // Use your full key
+const _supabase = supabase.createClient(supabaseUrl, supabaseKey);
+
+// --- 2. AUTHENTICATION GUARD ---
+// Ensures the user is logged in before showing cart content
+const checkUser = async () => {
+    const { data: { user } } = await _supabase.auth.getUser();
+    if (!user) {
+        alert("Please sign in to view your cart!");
+        window.location.href = "login.html";
+    }
+    return user;
+};
+
+// --- 3. CART LOGIC ---
+
+// Calculates the total price of all items currently in the cart
+function updateTotal() {
+    const prices = document.querySelectorAll('.order-price');
+    let total = 0;
+    prices.forEach(p => {
+        // Removes '$' and converts the string to a floating point number
+        const priceValue = parseFloat(p.innerText.replace('$', ''));
+        if (!isNaN(priceValue)) total += priceValue;
+    });
+    
+    const totalDisplay = document.getElementById('cart-total');
+    if (totalDisplay) {
+        totalDisplay.innerText = `Total: $${total.toFixed(2)}`;
+    }
+}
+
+// Removes an item from the Supabase database and the UI
+async function removeFromCart(orderId) {
+    const { error } = await _supabase
+        .from('orders')
+        .delete()
+        .eq('id', orderId);
+
+    if (error) {
+        alert("Error removing item: " + error.message);
+    } else {
+        // Remove the specific card from the page and update the total
+        const card = document.getElementById(`order-${orderId}`);
+        if (card) card.remove();
+        updateTotal();
+        
+        // If the cart is now empty, show the empty state message
+        const activeContainer = document.getElementById('active-orders-list');
+        if (activeContainer.children.length === 0) {
+            location.reload(); // Refresh to show the "No active orders" div
+        }
+    }
+}
+
+// Generates the HTML for an individual dish card
+function createOrderCard(order) {
+    return `
+        <div class="order-card" id="order-${order.id}">
+            <div class="order-details">
+                <img src="${order.img}" class="order-img" alt="${order.name}">
+                <div class="order-info">
+                    <h3>${order.name}</h3>
+                    <div class="order-meta">
+                        <span class="order-price">${order.price}</span>
+                        <button class="remove-btn" onclick="removeFromCart('${order.id}')">Remove</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+// --- 4. INITIALIZATION ---
+window.addEventListener('DOMContentLoaded', async () => {
+    const activeContainer = document.getElementById('active-orders-list');
+    
+    // Check if user is logged in
+    const user = await checkUser();
+    if (!user) return;
+
+    // Fetch orders from the 'orders' table for this specific user
+    const { data: storedOrders, error } = await _supabase
+        .from('orders')
+        .select('*')
+        .eq('user_id', user.id) // Filter by the current user's ID
+        .order('created_at', { ascending: false });
+
+    if (error) {
+        console.error("Fetch Error:", error.message);
+        return;
+    }
+
+    // Render the cart items
+    if (!storedOrders || storedOrders.length === 0) {
+        activeContainer.innerHTML = `
+            <div class="empty-state">
+                <h3>Your cart is empty</h3>
+                <p>Go to the menu to add some delicious dishes!</p>
+                <a href="index.html#menu" class="know-btn">View Menu</a>
+            </div>`;
+    } else {
+        // Clear the container and add the cards
+        activeContainer.innerHTML = storedOrders.map(order => createOrderCard({
+            id: order.id,
+            name: order.dish_name,
+            price: order.price,
+            img: order.image_url
+        })).join('');
+        
+        // Calculate the initial total price
+        updateTotal();
+    }
+});
+</script>
+
+</body>
+</html>
